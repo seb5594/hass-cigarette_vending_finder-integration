@@ -150,6 +150,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry and its action."""
     if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         return False
+    coordinator = hass.data[DOMAIN].pop(entry.entry_id, None)
+    if coordinator is not None and hasattr(coordinator, "async_shutdown"):
+        await coordinator.async_shutdown()
     hass.services.async_remove(DOMAIN, "find_nearest")
-    hass.data[DOMAIN].pop(entry.entry_id, None)
     return True

@@ -33,6 +33,8 @@ async def test_flow_and_service(hass):
     assert result["type"] == "create_entry"
     assert result["data"]["person"] == "person.sebastian"
     assert (await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"}))["type"] == "abort"
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        await hass.config_entries.async_unload(entry.entry_id)
 
 
 async def test_entry_and_search_response(hass):
