@@ -159,7 +159,7 @@ class OverpassFinder:
                     if response.status != 200:
                         raise FinderError(f"Overpass returned HTTP {response.status}")
                     payload = await response.json(content_type=None)
-            except (ClientError, asyncio.TimeoutError, ValueError) as error:
+            except (ClientError, TimeoutError, ValueError) as error:
                 raise FinderError("OpenStreetMap lookup failed") from error
             if not isinstance(payload, dict) or not isinstance(payload.get("elements"), list):
                 raise FinderError("Invalid Overpass response")
